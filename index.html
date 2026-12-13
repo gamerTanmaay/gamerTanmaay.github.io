@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Project overview of a cloud-based IoT monitoring and control system for an air heater."
+    >
+    <meta name="theme-color" content="#ffffff">
+    <title>Cloud IoT Monitor &amp; Control</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --background: #ffffff;
+        --surface: #f7f7f7;
+        --surface-raised: #ffffff;
+        --text: #171717;
+        --muted: #555555;
+        --accent: #222222;
+        --accent-dark: #f1f1f1;
+        --border: #dddddd;
+        --content-width: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      a {
+        color: #222222;
+        text-underline-offset: 0.2em;
+      }
+
+      a:hover {
+        color: #000000;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -4rem;
+        left: 1rem;
+        z-index: 2;
+        padding: 0.65rem 1rem;
+        background: #222222;
+        color: #ffffff;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      .container {
+        width: min(var(--content-width), calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        color: var(--text);
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: inline-grid;
+        width: 2rem;
+        height: 2rem;
+        margin-right: 0.55rem;
+        place-items: center;
+        border: 1px solid #cccccc;
+        border-radius: 0.65rem;
+        color: #222222;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      nav a {
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        padding-block: clamp(4rem, 9vw, 7rem);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: center;
+        gap: clamp(2.5rem, 7vw, 5.5rem);
+      }
+
+      .eyebrow,
+      .section-label {
+        color: var(--accent);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 12ch;
+        margin-bottom: 1.25rem;
+        font-size: clamp(2.65rem, 6vw, 4.8rem);
+        letter-spacing: -0.055em;
+        line-height: 1.03;
+      }
+
+      .hero-copy > p:not(.eyebrow) {
+        max-width: 58ch;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 2rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.65rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        color: var(--text);
+        font-size: 0.92rem;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .button-primary {
+        border-color: #222222;
+        background: #222222;
+        color: #ffffff;
+      }
+
+      .button-primary:hover {
+        background: #444444;
+        color: #ffffff;
+      }
+
+      .architecture-card {
+        padding: 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background: #ffffff;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      }
+
+      .architecture-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .status-tag {
+        padding: 0.2rem 0.55rem;
+        border: 1px solid #dddddd;
+        border-radius: 99px;
+        background: var(--accent-dark);
+        color: #333333;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr auto 1fr;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .flow-node {
+        min-height: 112px;
+        padding: 0.85rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        background: #fafafa;
+      }
+
+      .flow-node strong,
+      .flow-node span {
+        display: block;
+      }
+
+      .flow-node strong {
+        margin-bottom: 0.45rem;
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+
+      .flow-node span {
+        color: var(--muted);
+        font-size: 0.75rem;
+        line-height: 1.45;
+      }
+
+      .flow-arrow {
+        color: #555555;
+        font-size: 1.15rem;
+      }
+
+      .card-caption {
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+
+      section {
+        scroll-margin-top: 1.5rem;
+      }
+
+      .content-section {
+        padding-block: clamp(3.5rem, 7vw, 5.5rem);
+        border-top: 1px solid var(--border);
+      }
+
+      .section-heading {
+        max-width: 680px;
+        margin-bottom: 2rem;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 0.7rem;
+        font-size: clamp(1.9rem, 4vw, 2.8rem);
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+
+      .section-heading > p:last-child {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .info-card {
+        padding: 1.35rem;
+        border: 1px solid var(--border);
+        border-radius: 0.8rem;
+        background: var(--surface);
+      }
+
+      .info-card h3 {
+        margin-bottom: 0.55rem;
+        font-size: 1.05rem;
+      }
+
+      .info-card p,
+      .info-card li {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .info-card ul {
+        display: grid;
+        gap: 0.45rem;
+        margin: 0;
+        padding-left: 1.15rem;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        counter-reset: step;
+      }
+
+      .step {
+        padding: 1.25rem;
+        border-top: 1px solid #aaaaaa;
+        background: transparent;
+        counter-increment: step;
+      }
+
+      .step::before {
+        display: block;
+        margin-bottom: 1rem;
+        color: #555555;
+        content: "0" counter(step);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .step h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .note {
+        padding: 1.15rem 1.25rem;
+        border-left: 3px solid #555555;
+        background: var(--surface);
+        color: var(--muted);
+      }
+
+      .note strong {
+        color: var(--text);
+      }
+
+      .site-footer {
+        padding-block: 1.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+      }
+
+      .footer-inner p {
+        margin: 0;
+      }
+
+      @media (max-width: 760px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 520px) {
+        .container {
+          width: min(100% - 2rem, var(--content-width));
+        }
+
+        .header-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          gap: 0.5rem;
+          padding-block: 0.85rem;
+        }
+
+        nav {
+          gap: 0.9rem;
+        }
+
+        nav a {
+          font-size: 0.82rem;
+        }
+
+        .flow {
+          grid-template-columns: 1fr;
+        }
+
+        .flow-node {
+          min-height: auto;
+        }
+
+        .flow-arrow {
+          justify-self: center;
+          transform: rotate(90deg);
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">IoT</span>
+          SYSTEM OVERVIEW
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#overview">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#components">Components</a>
+          <a href="#security">Security</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="page-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">IoT · Cloud · Process control</p>
+            <h1 id="page-title">Monitoring and control, from edge to cloud.</h1>
+            <p>
+              A cloud-connected system for monitoring and controlling an air heater.
+              A Raspberry Pi reads temperature data, runs local process control, and
+              exchanges measurements and setpoints with cloud services.
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="#architecture">Explore the architecture</a>
+              <a class="button" href="#components">View system components</a>
+            </div>
+          </div>
+
+          <div class="architecture-card" role="img" aria-label="Diagram showing the Raspberry Pi sending system data through MQTT to Azure cloud services">
+            <div class="architecture-heading">
+              <span>HIGH-LEVEL SYSTEM FLOW</span>
+              <span class="status-tag">Architecture</span>
+            </div>
+            <div class="flow" aria-hidden="true">
+              <div class="flow-node">
+                <strong>Edge device</strong>
+                <span>Raspberry Pi<br>Sensor · PID · HMI</span>
+              </div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node">
+                <strong>Messaging</strong>
+                <span>MQTT broker<br>Ubuntu VM</span>
+              </div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node">
+                <strong>Cloud</strong>
+                <span>Cosmos DB<br>Monitoring app</span>
+              </div>
+            </div>
+            <p class="card-caption">Conceptual system diagram — this page does not display live telemetry.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="overview" aria-labelledby="overview-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">01 / Overview</p>
+            <h2 id="overview-title">A local control loop with cloud visibility</h2>
+            <p>
+              The system combines physical temperature sensing and heater control
+              with cloud-based data storage and a web monitoring interface.
+              Process control runs on the Raspberry Pi while MQTT connects the
+              device to the cloud services.
+            </p>
+          </div>
+          <div class="card-grid">
+            <article class="info-card">
+              <h3>Measure</h3>
+              <p>A temperature sensor provides readings to the Raspberry Pi through an MCP3002 analog-to-digital converter.</p>
+            </article>
+            <article class="info-card">
+              <h3>Control</h3>
+              <p>A local Python process controller uses PID control and an MCP4911 digital-to-analog converter to control the heater.</p>
+            </article>
+            <article class="info-card">
+              <h3>Monitor</h3>
+              <p>Measurements and setpoints are exchanged over MQTT and made available to the cloud monitoring application.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="architecture" aria-labelledby="architecture-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">02 / Architecture</p>
+            <h2 id="architecture-title">How the system works</h2>
+            <p>
+              The device handles real-time process control locally; cloud services
+              support message handling, persistence, and remote monitoring.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <h3>Read the sensor</h3>
+              <p>The Raspberry Pi samples the temperature input through the MCP3002 ADC over SPI.</p>
+            </article>
+            <article class="step">
+              <h3>Adjust the heater</h3>
+              <p>The Python PID controller calculates the control output, sent through the MCP4911 DAC over SPI.</p>
+            </article>
+            <article class="step">
+              <h3>Send messages</h3>
+              <p>Containerized device applications exchange measurements and setpoints using MQTT.</p>
+            </article>
+            <article class="step">
+              <h3>Store and view</h3>
+              <p>An ingestion service stores data in Azure Cosmos DB for an ASP.NET monitoring application.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="components" aria-labelledby="components-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">03 / Components</p>
+            <h2 id="components-title">Hardware and software</h2>
+            <p>The project uses a small edge device and managed cloud services to connect the physical process to a monitoring interface.</p>
+          </div>
+          <div class="card-grid">
+            <article class="info-card">
+              <h3>Edge hardware</h3>
+              <ul>
+                <li>Raspberry Pi 4 Model B</li>
+                <li>MCP3002 10-bit ADC for sensor input</li>
+                <li>MCP4911 10-bit DAC for control output</li>
+                <li>SPI communication with the converters</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <h3>Device software</h3>
+              <ul>
+                <li>Python process controller with PID control</li>
+                <li>Local human-machine interface</li>
+                <li>Docker containers on the Raspberry Pi</li>
+                <li>MQTT messaging for measurements and setpoints</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <h3>Cloud services</h3>
+              <ul>
+                <li>Ubuntu virtual machine running an MQTT broker</li>
+                <li>Python MQTT-to-database ingestion service</li>
+                <li>Azure Cosmos DB for stored data</li>
+                <li>ASP.NET monitoring application on Azure App Service</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="security" aria-labelledby="security-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">04 / Security</p>
+            <h2 id="security-title">Protecting device-to-cloud communication</h2>
+            <p>
+              The project uses MQTT mutual TLS with certificates for authenticated,
+              encrypted communication. Credentials, remote administration, and
+              network access are also protected using the controls described in
+              the project design.
+            </p>
+          </div>
+          <p class="note">
+            <strong>Good practice:</strong> Never publish private keys, passwords,
+            connection strings, or other credentials in this website or its source
+            repository.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section" id="evaluation" aria-labelledby="evaluation-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">05 / Evaluation</p>
+            <h2 id="evaluation-title">Results and what comes next</h2>
+            <p>
+              Add evidence from your own tests here: for example, temperature
+              tracking results, response time, system reliability, or screenshots
+              from the monitoring application. Include only measurements you
+              actually collected.
+            </p>
+          </div>
+          <div class="card-grid">
+            <article class="info-card">
+              <h3>What worked well</h3>
+              <p>Summarize the outcomes you observed during testing and demonstration.</p>
+            </article>
+            <article class="info-card">
+              <h3>Limitations</h3>
+              <p>Describe known constraints or issues in the current hardware, control, or cloud setup.</p>
+            </article>
+            <article class="info-card">
+              <h3>Future improvements</h3>
+              <p>List realistic next steps, such as stronger observability, additional testing, or an improved dashboard.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Cloud-based IoT monitoring and control system</p>
+        <p>Project documentation · Hosted with GitHub Pages</p>
+      </div>
+    </footer>
+  </body>
+</html>
