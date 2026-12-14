@@ -52,10 +52,6 @@
               A Raspberry Pi acts as a edge device that reads temperature data, runs local process control algorithms, and
               exchanges measurements and setpoints with cloud services.
             </p>
-            <div class="actions">
-              <a class="button button-primary" href="#architecture">Explore the architecture</a>
-              <a class="button" href="#components">View system components</a>
-            </div>
           </div>
         </div>
       </section>
@@ -202,27 +198,20 @@
           </figure>
           <p>
             Using the −180° phase crossover and the Ziegler–Nichols
-            frequency-response rules gives these initial PI settings:
+            frequency-response rules gives these initial PI settings.
           </p>
           <table class="zn-table">
             <caption>Ziegler–Nichols PI settings</caption>
             <thead>
               <tr>
-                <th scope="col">Parameter</th>
-                <th scope="col">Value</th>
-                <th scope="col">Unit</th>
+                <th scope="col">K<sub>p</sub></th>
+                <th scope="col">T<sub>i</sub></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">K<sub>p</sub></th>
-                <td>1.41</td>
-                <td>V/°C</td>
-              </tr>
-              <tr>
-                <th scope="row">T<sub>i</sub></th>
-                <td>15.54</td>
-                <td>s</td>
+                <td>1.41 V/°C</td>
+                <td>15.54 s</td>
               </tr>
             </tbody>
           </table>
@@ -318,16 +307,9 @@
             <h2 id="evaluation-title">Summary</h2>
           </div>
           <p>
-            The Raspberry Pi performed well as the edge device, providing the
-            processing resources needed for local control and cloud communication
-            compared with a simpler embedded controller. Open-loop step-response
-            and frequency analysis using the Ziegler–Nichols method produced PI
-            settings of KP = 1.41 and Ti = 15.54; the response was generally good,
-            although some undershoot and slow settling remain due to the long
-            time constant. MQTT mutual TLS (mTLS) secures device-to-cloud
-            communication through authentication and encryption. Future work
-            will refine the PI settings to reduce undershoot and settling time,
-            then validate performance under additional operating conditions.
+            The Raspberry Pi proved to be a suitable edge device, providing sufficient processing resources for local PI control, sensor interfacing, and cloud communication. Open-loop step-response and frequency analysis using the Ziegler–Nichols method resulted in PI settings of \(K_P = 1.41\) and \(T_i = 15.54\). The controller achieved generally good tracking performance, although some undershoot and slow settling were observed due to the process's long time constant.
+
+            The integration of MQTT, Azure Cosmos DB, and a web-based monitoring application enabled remote monitoring and historical data storage, while mutual TLS (mTLS) provided secure device-to-cloud communication. The resulting system demonstrates a functional small-scale Industrial IoT solution. Future improvements could focus on refining the PI controller to reduce undershoot and settling time, strengthening web application security, and simplifying cloud infrastructure management.
           </p>
         </div>
       </section>
@@ -337,9 +319,10 @@
             <p class="section-label">08 / AI Declaration</p>
             <h2 id="ai-declaration-title">AI use declaration</h2>
             <p>
-              Generative AI tools like Github Copilot assisted with organizing and styling this
-              website and refining some of its wording. The Author is responsible for
-              verifying the accuracy of the information presented.
+              Generative AI tools like Github Copilot and ChatGPT was used to assist with organizing and styling this
+              website and refining some of its wording. The style of this website is completed AI-generated thats the reason the look 
+              of the website may look "AI-like". But, the author is responsible for
+              verifying the accuracy of the content and information presented in this website.
             </p>
           </div>
         </div>
