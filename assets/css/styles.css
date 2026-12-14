@@ -242,6 +242,29 @@ h1 {
   margin-bottom: 1.5rem;
 }
 
+.zn-table {
+  width: min(100%, 520px);
+  margin-top: 1rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.zn-table caption {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.zn-table th,
+.zn-table td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.zn-table thead {
+  background: var(--surface);
+}
+
 .equation {
   margin-bottom: 1rem;
   font-family: "Times New Roman", Times, serif;

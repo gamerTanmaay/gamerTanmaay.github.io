@@ -166,9 +166,18 @@
             <p class="section-label">03 / System &amp; Frequency Response</p>
             <h2 id="system-frequency-response-title">System &amp; Frequency Response</h2>
             <p>
-              We applied a 5 V step input to the open-loop air-heater system to
-              analyze its response.
+              A 5 V open-loop step test identified the air heater's process
+              gain, dead time, and time constant. The system behaves
+              approximately as a first-order-plus-dead-time (FOPDT) process:
             </p>
+          </div>
+          <p
+            class="equation"
+            role="math"
+            aria-label="G of s equals 4 times e to the power negative 4.9 s, divided by 37 s plus 1"
+          >
+            G(s) = 4e<sup>−4.9s</sup> / (37s + 1)
+          </p>
           <figure class="architecture-figure step-response-figure">
             <img
               src="assets/images/system_response.png"
@@ -179,19 +188,44 @@
               Air-heater temperature response to the 5 V open-loop step input.
             </figcaption>
           </figure>
+          <figure class="architecture-figure system-bode-figure">
+            <img
+              src="assets/images/system-bode.svg"
+              alt="Open-loop Bode plot of the FOPDT air-heater model. Dashed reference lines mark 0 decibels and minus 180 degrees. The plot marks the 0-decibel magnitude crossing and the minus 180-degree phase crossover."
+              loading="lazy"
+            >
+            <figcaption>
+              Open-loop Bode plot of G(s). Dashed lines show 0 dB magnitude
+              and −180° phase; their intersections with the curves indicate
+              the crossover frequencies.
+            </figcaption>
+          </figure>
           <p>
-             The test identified a process gain of
-            4 °C/V, a dead time of 4.9 s, and a time constant of 37 s. The
-            system behaves approximately as a first-order-plus-dead-time
-            (FOPDT) process:
+            Using the −180° phase crossover and the Ziegler–Nichols
+            frequency-response rules gives these initial PI settings:
           </p>
-          <p
-            class="equation"
-            role="math"
-            aria-label="G of s equals 4 times e to the power negative 4.9 s, divided by 37 s plus 1"
-          >
-            G(s) = 4e<sup>−4.9s</sup> / (37s + 1)
-          </p>
+          <table class="zn-table">
+            <caption>Ziegler–Nichols PI settings</caption>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Value</th>
+                <th scope="col">Unit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">K<sub>p</sub></th>
+                <td>1.41</td>
+                <td>V/°C</td>
+              </tr>
+              <tr>
+                <th scope="row">T<sub>i</sub></th>
+                <td>15.54</td>
+                <td>s</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -288,7 +322,7 @@
             processing resources needed for local control and cloud communication
             compared with a simpler embedded controller. Open-loop step-response
             and frequency analysis using the Ziegler–Nichols method produced PI
-            settings of P = 2.15 and I = 9.50; the response was generally good,
+            settings of KP = 1.41 and Ti = 15.54; the response was generally good,
             although some undershoot and slow settling remain due to the long
             time constant. MQTT mutual TLS (mTLS) secures device-to-cloud
             communication through authentication and encryption. Future work
