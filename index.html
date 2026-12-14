@@ -9,497 +9,53 @@
     >
     <meta name="theme-color" content="#ffffff">
     <title>Cloud IoT Monitor &amp; Control</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --background: #ffffff;
-        --surface: #f7f7f7;
-        --surface-raised: #ffffff;
-        --text: #171717;
-        --muted: #555555;
-        --accent: #222222;
-        --accent-dark: #f1f1f1;
-        --border: #dddddd;
-        --content-width: 1080px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        background: var(--background);
-        color: var(--text);
-        font-family: "Segoe UI", Arial, sans-serif;
-        font-size: 16px;
-        line-height: 1.65;
-      }
-
-      a {
-        color: #222222;
-        text-underline-offset: 0.2em;
-      }
-
-      a:hover {
-        color: #000000;
-      }
-
-      a:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 4px;
-      }
-
-      .skip-link {
-        position: absolute;
-        top: -4rem;
-        left: 1rem;
-        z-index: 2;
-        padding: 0.65rem 1rem;
-        background: #222222;
-        color: #ffffff;
-      }
-
-      .skip-link:focus {
-        top: 1rem;
-      }
-
-      .container {
-        width: min(var(--content-width), calc(100% - 3rem));
-        margin-inline: auto;
-      }
-
-      .site-header {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .header-inner {
-        display: flex;
-        min-height: 76px;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
-      }
-
-      .brand {
-        color: var(--text);
-        font-size: 0.95rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-decoration: none;
-      }
-
-      .brand-mark {
-        display: inline-grid;
-        width: 2rem;
-        height: 2rem;
-        margin-right: 0.55rem;
-        place-items: center;
-        border: 1px solid #cccccc;
-        border-radius: 0.65rem;
-        color: #222222;
-      }
-
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.25rem;
-      }
-
-      nav a {
-        color: var(--muted);
-        font-size: 0.9rem;
-        text-decoration: none;
-      }
-
-      nav a:hover {
-        color: var(--text);
-      }
-
-      .hero {
-        padding-block: clamp(4rem, 9vw, 7rem);
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        align-items: center;
-        gap: clamp(2.5rem, 7vw, 5.5rem);
-      }
-
-      .eyebrow,
-      .section-label {
-        color: var(--accent);
-        font-size: 0.76rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin-top: 0;
-      }
-
-      h1 {
-        max-width: 12ch;
-        margin-bottom: 1.25rem;
-        font-size: clamp(2.65rem, 6vw, 4.8rem);
-        letter-spacing: -0.055em;
-        line-height: 1.03;
-      }
-
-      .hero-copy > p:not(.eyebrow) {
-        max-width: 58ch;
-        color: var(--muted);
-        font-size: 1.08rem;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.85rem;
-        margin-top: 2rem;
-      }
-
-      .button {
-        display: inline-flex;
-        min-height: 46px;
-        align-items: center;
-        justify-content: center;
-        padding: 0.65rem 1rem;
-        border: 1px solid var(--border);
-        border-radius: 0.6rem;
-        color: var(--text);
-        font-size: 0.92rem;
-        font-weight: 650;
-        text-decoration: none;
-      }
-
-      .button-primary {
-        border-color: #222222;
-        background: #222222;
-        color: #ffffff;
-      }
-
-      .button-primary:hover {
-        background: #444444;
-        color: #ffffff;
-      }
-
-      .architecture-card {
-        padding: 1.5rem;
-        border: 1px solid var(--border);
-        border-radius: 1rem;
-        background: #ffffff;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
-      }
-
-      .architecture-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        margin-bottom: 1.25rem;
-        color: var(--muted);
-        font-size: 0.78rem;
-      }
-
-      .status-tag {
-        padding: 0.2rem 0.55rem;
-        border: 1px solid #dddddd;
-        border-radius: 99px;
-        background: var(--accent-dark);
-        color: #333333;
-      }
-
-      .flow {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr auto 1fr;
-        align-items: center;
-        gap: 0.65rem;
-      }
-
-      .flow-node {
-        min-height: 112px;
-        padding: 0.85rem 0.65rem;
-        border: 1px solid var(--border);
-        border-radius: 0.75rem;
-        background: #fafafa;
-      }
-
-      .flow-node strong,
-      .flow-node span {
-        display: block;
-      }
-
-      .flow-node strong {
-        margin-bottom: 0.45rem;
-        color: var(--text);
-        font-size: 0.9rem;
-      }
-
-      .flow-node span {
-        color: var(--muted);
-        font-size: 0.75rem;
-        line-height: 1.45;
-      }
-
-      .flow-arrow {
-        color: #555555;
-        font-size: 1.15rem;
-      }
-
-      .card-caption {
-        margin: 1rem 0 0;
-        color: var(--muted);
-        font-size: 0.76rem;
-      }
-
-      section {
-        scroll-margin-top: 1.5rem;
-      }
-
-      .content-section {
-        padding-block: clamp(3.5rem, 7vw, 5.5rem);
-        border-top: 1px solid var(--border);
-      }
-
-      .section-heading {
-        max-width: 680px;
-        margin-bottom: 2rem;
-      }
-
-      .section-heading h2 {
-        margin-bottom: 0.7rem;
-        font-size: clamp(1.9rem, 4vw, 2.8rem);
-        letter-spacing: -0.035em;
-        line-height: 1.15;
-      }
-
-      .section-heading > p:last-child {
-        margin-bottom: 0;
-        color: var(--muted);
-      }
-
-      .card-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1rem;
-      }
-
-      .info-card {
-        padding: 1.35rem;
-        border: 1px solid var(--border);
-        border-radius: 0.8rem;
-        background: var(--surface);
-      }
-
-      .info-card h3 {
-        margin-bottom: 0.55rem;
-        font-size: 1.05rem;
-      }
-
-      .info-card p,
-      .info-card li {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .info-card ul {
-        display: grid;
-        gap: 0.45rem;
-        margin: 0;
-        padding-left: 1.15rem;
-      }
-
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
-        counter-reset: step;
-      }
-
-      .step {
-        padding: 1.25rem;
-        border-top: 1px solid #aaaaaa;
-        background: transparent;
-        counter-increment: step;
-      }
-
-      .step::before {
-        display: block;
-        margin-bottom: 1rem;
-        color: #555555;
-        content: "0" counter(step);
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-      }
-
-      .step h3 {
-        margin-bottom: 0.5rem;
-        font-size: 1rem;
-      }
-
-      .step p {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .note {
-        padding: 1.15rem 1.25rem;
-        border-left: 3px solid #555555;
-        background: var(--surface);
-        color: var(--muted);
-      }
-
-      .note strong {
-        color: var(--text);
-      }
-
-      .site-footer {
-        padding-block: 1.5rem;
-        border-top: 1px solid var(--border);
-        color: var(--muted);
-        font-size: 0.85rem;
-      }
-
-      .footer-inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.5rem 1rem;
-      }
-
-      .footer-inner p {
-        margin: 0;
-      }
-
-      @media (max-width: 760px) {
-        .hero-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .card-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .steps {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-
-      @media (max-width: 520px) {
-        .container {
-          width: min(100% - 2rem, var(--content-width));
-        }
-
-        .header-inner {
-          align-items: flex-start;
-          flex-direction: column;
-          justify-content: center;
-          gap: 0.5rem;
-          padding-block: 0.85rem;
-        }
-
-        nav {
-          gap: 0.9rem;
-        }
-
-        nav a {
-          font-size: 0.82rem;
-        }
-
-        .flow {
-          grid-template-columns: 1fr;
-        }
-
-        .flow-node {
-          min-height: auto;
-        }
-
-        .flow-arrow {
-          justify-self: center;
-          transform: rotate(90deg);
-        }
-
-        .steps {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="assets/css/styles.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="container header-inner">
+    <div class="site-layout">
+      <aside class="site-sidebar" aria-label="Project navigation">
         <a class="brand" href="#top">
           <span class="brand-mark" aria-hidden="true">IoT</span>
-          SYSTEM OVERVIEW
+          <span>System overview</span>
         </a>
-        <nav aria-label="Main navigation">
-          <a href="#overview">Overview</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#components">Components</a>
+        <p class="sidebar-caption">Cloud monitoring &amp; control</p>
+        <nav aria-label="Page topics">
+          <p class="nav-heading">On this page</p>
+          <a href="#top">Introduction</a>
+          <a href="#overview">Project overview</a>
+          <a href="#architecture">System architecture</a>
+          <a href="#system-frequency-response">System &amp; Frequency Response</a>
+          <a href="#components">Hardware &amp; software</a>
           <a href="#security">Security</a>
+          <a href="#demonstration">Demonstration</a>
+          <a href="#evaluation">Summary</a>
+          <a href="#ai-declaration">AI declaration</a>
         </nav>
-      </div>
-    </header>
+      </aside>
 
-    <main id="main">
+      <div class="site-main">
+        <main id="main">
       <section class="hero" id="top" aria-labelledby="page-title">
-        <div class="container hero-grid">
+        <div class="container">
           <div class="hero-copy">
             <p class="eyebrow">IoT · Cloud · Process control</p>
-            <h1 id="page-title">Monitoring and control, from edge to cloud.</h1>
+            <h1 id="page-title">Cloud-based IoT Monitor & Control System</h1>
             <p>
               A cloud-connected system for monitoring and controlling an air heater.
-              A Raspberry Pi reads temperature data, runs local process control, and
+              A Raspberry Pi acts as a edge device that reads temperature data, runs local process control algorithms, and
               exchanges measurements and setpoints with cloud services.
             </p>
             <div class="actions">
               <a class="button button-primary" href="#architecture">Explore the architecture</a>
               <a class="button" href="#components">View system components</a>
             </div>
-          </div>
-
-          <div class="architecture-card" role="img" aria-label="Diagram showing the Raspberry Pi sending system data through MQTT to Azure cloud services">
-            <div class="architecture-heading">
-              <span>HIGH-LEVEL SYSTEM FLOW</span>
-              <span class="status-tag">Architecture</span>
-            </div>
-            <div class="flow" aria-hidden="true">
-              <div class="flow-node">
-                <strong>Edge device</strong>
-                <span>Raspberry Pi<br>Sensor · PID · HMI</span>
-              </div>
-              <span class="flow-arrow">→</span>
-              <div class="flow-node">
-                <strong>Messaging</strong>
-                <span>MQTT broker<br>Ubuntu VM</span>
-              </div>
-              <span class="flow-arrow">→</span>
-              <div class="flow-node">
-                <strong>Cloud</strong>
-                <span>Cosmos DB<br>Monitoring app</span>
-              </div>
-            </div>
-            <p class="card-caption">Conceptual system diagram — this page does not display live telemetry.</p>
           </div>
         </div>
       </section>
@@ -508,10 +64,10 @@
         <div class="container">
           <div class="section-heading">
             <p class="section-label">01 / Overview</p>
-            <h2 id="overview-title">A local control loop with cloud visibility</h2>
+            <h2 id="overview-title">A System Overview</h2>
             <p>
-              The system combines physical temperature sensing and heater control
-              with cloud-based data storage and a web monitoring interface.
+              The system interfaces an Air Heater process with physical temperature sensing and heater control
+              with Azure-hosted cloud-based communication protocols, data storage and a web monitoring interface.
               Process control runs on the Raspberry Pi while MQTT connects the
               device to the cloud services.
             </p>
@@ -519,15 +75,15 @@
           <div class="card-grid">
             <article class="info-card">
               <h3>Measure</h3>
-              <p>A temperature sensor provides readings to the Raspberry Pi through an MCP3002 analog-to-digital converter.</p>
+              <p>A temperature sensor provides readings to the Raspberry Pi through created DAQ circuit with an MCP3002 analog-to-digital converter.</p>
             </article>
             <article class="info-card">
               <h3>Control</h3>
-              <p>A local Python process controller uses PID control and an MCP4911 digital-to-analog converter to control the heater.</p>
+              <p>A local Python PI controller uses the setpoint and an MCP4911 digital-to-analog converter to control the heater. Setpoints can be changed through the local dashboard.</p>
             </article>
             <article class="info-card">
               <h3>Monitor</h3>
-              <p>Measurements and setpoints are exchanged over MQTT and made available to the cloud monitoring application.</p>
+              <p>Measurements and setpoints are sent over MQTT and made available to the cloud monitoring application.</p>
             </article>
           </div>
         </div>
@@ -539,55 +95,130 @@
             <p class="section-label">02 / Architecture</p>
             <h2 id="architecture-title">How the system works</h2>
             <p>
-              The device handles real-time process control locally; cloud services
-              support message handling, persistence, and remote monitoring.
+              The Raspberry Pi connects to the air heater with a data-acquisition circuit and communicates with cloud services.
+              Temperature readings, control signals, and setpoints travel over Mosquitto MQTT server hosted in Azure cloud, where they are stored
+              in Cosmos DB and made available to the web monitoring app.
             </p>
+          </div>
+          <figure class="architecture-figure high-level-system-figure">
+            <img
+              src="assets/images/high_level_system.png"
+              alt="High-level system flow: the air heater connects to a Raspberry Pi edge device and data-acquisition circuit, which exchanges data with an Azure-hosted Mosquitto MQTT server. An Azure-hosted database service sends data to Cosmos DB, which feeds the web monitoring app."
+              loading="lazy"
+            >
+            <figcaption>
+              High-level view of the air-heater, edge-device, MQTT, database,
+              and web-monitoring data flow.
+            </figcaption>
+          </figure>
+          <h3>System architecture</h3>
+          <p>
+            Figures below show the detailed system architecture.
+          </p>
+          <div class="architecture-diagrams">
+            <figure class="architecture-figure">
+              <img
+                src="assets/images/Architecture_to_cloud.png"
+                alt="System architecture showing the air heater and temperature sensor connected through ADC and DAC hardware to a Raspberry Pi, local dashboards, Docker applications, and Microsoft Azure."
+                loading="lazy"
+              >
+              <figcaption>
+                Device and cloud overview: the Raspberry Pi connects the heater
+                process and local applications to Microsoft Azure.
+              </figcaption>
+            </figure>
+            <figure class="architecture-figure">
+              <img
+                src="assets/images/Architecture_in_cloud.png"
+                alt="Azure cloud architecture showing the MQTT broker and database ingestion service on a virtual machine, Cosmos DB, an ASP.NET monitoring web app, and a cloud firewall."
+                loading="lazy"
+              >
+              <figcaption>
+                Cloud services: the MQTT broker and ingestion service connect
+                system messages to Cosmos DB and the monitoring web app.
+              </figcaption>
+            </figure>
           </div>
           <div class="steps">
             <article class="step">
               <h3>Read the sensor</h3>
-              <p>The Raspberry Pi samples the temperature input through the MCP3002 ADC over SPI.</p>
+              <p>The Raspberry Pi samples the temperature through the DAQ circuit.</p>
             </article>
             <article class="step">
               <h3>Adjust the heater</h3>
-              <p>The Python PID controller calculates the control output, sent through the MCP4911 DAC over SPI.</p>
+              <p>The Python PI controller calculates the heater control signal from the setpoint and sends it through the DAQ circuit.</p>
             </article>
             <article class="step">
-              <h3>Send messages</h3>
-              <p>Containerized device applications exchange measurements and setpoints using MQTT.</p>
+              <h3>MQTT communication</h3>
+              <p>Current Temperature, control signals, and setpoints are transmitted over MQTT to the Azure-hosted services.</p>
             </article>
             <article class="step">
-              <h3>Store and view</h3>
-              <p>An ingestion service stores data in Azure Cosmos DB for an ASP.NET monitoring application.</p>
+              <h3>Cloud Services</h3>
+              <p>Virtual Machine running in Cloud host MQTT broker and database ingestion service. Database stores the received data and web application provides a user interface for monitoring.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="system-frequency-response" aria-labelledby="system-frequency-response-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">03 / System &amp; Frequency Response</p>
+            <h2 id="system-frequency-response-title">System &amp; Frequency Response</h2>
+            <p>
+              We applied a 5 V step input to the open-loop air-heater system to
+              analyze its response.
+            </p>
+          <figure class="architecture-figure step-response-figure">
+            <img
+              src="assets/images/system_response.png"
+              alt="Temperature starts near 22 degrees Celsius, then rises after a 5 volt input step at 10 seconds and a short delay, approaching 42 degrees Celsius. The plot shows temperature noise around the final value."
+              loading="lazy"
+            >
+            <figcaption>
+              Air-heater temperature response to the 5 V open-loop step input.
+            </figcaption>
+          </figure>
+          <p>
+             The test identified a process gain of
+            4 °C/V, a dead time of 4.9 s, and a time constant of 37 s. The
+            system behaves approximately as a first-order-plus-dead-time
+            (FOPDT) process:
+          </p>
+          <p
+            class="equation"
+            role="math"
+            aria-label="G of s equals 4 times e to the power negative 4.9 s, divided by 37 s plus 1"
+          >
+            G(s) = 4e<sup>−4.9s</sup> / (37s + 1)
+          </p>
         </div>
       </section>
 
       <section class="content-section" id="components" aria-labelledby="components-title">
         <div class="container">
           <div class="section-heading">
-            <p class="section-label">03 / Components</p>
+            <p class="section-label">04 / Components</p>
             <h2 id="components-title">Hardware and software</h2>
-            <p>The project uses a small edge device and managed cloud services to connect the physical process to a monitoring interface.</p>
+            <p>The project uses an edge system and managed cloud services to connect the physical process to a monitoring interface.</p>
           </div>
           <div class="card-grid">
             <article class="info-card">
-              <h3>Edge hardware</h3>
+              <h3>System & Edge hardware</h3>
               <ul>
+                <li>Air Heater Process integrated with Temperature Sensor and Heater Element</li>
                 <li>Raspberry Pi 4 Model B</li>
                 <li>MCP3002 10-bit ADC for sensor input</li>
                 <li>MCP4911 10-bit DAC for control output</li>
-                <li>SPI communication with the converters</li>
               </ul>
             </article>
             <article class="info-card">
               <h3>Device software</h3>
               <ul>
-                <li>Python process controller with PID control</li>
-                <li>Local human-machine interface</li>
-                <li>Docker containers on the Raspberry Pi</li>
+                <li>Containerized python scripts for dashboard and control</li>
+                <li>Docker Containers in Raspberry Pi</li>
                 <li>MQTT messaging for measurements and setpoints</li>
+                <li>Python Packages like streamlit for local dashboards</li>
               </ul>
             </article>
             <article class="info-card">
@@ -606,13 +237,14 @@
       <section class="content-section" id="security" aria-labelledby="security-title">
         <div class="container">
           <div class="section-heading">
-            <p class="section-label">04 / Security</p>
+            <p class="section-label">05 / Security</p>
             <h2 id="security-title">Protecting device-to-cloud communication</h2>
             <p>
-              The project uses MQTT mutual TLS with certificates for authenticated,
-              encrypted communication. Credentials, remote administration, and
+              The system uses MQTT mutual TLS with certificates for authenticated,
+              encrypted communication. Encryption algorithms like SHA-256 are used
+              to protect the data. Credentials, remote administration, and
               network access are also protected using the controls described in
-              the project design.
+              the project design. Furthermore, scripts like ingestion service which request database access are protected with environment variables and not hard-coded in the source code.
             </p>
           </div>
           <p class="note">
@@ -623,41 +255,69 @@
         </div>
       </section>
 
+      <section class="content-section" id="demonstration" aria-labelledby="demonstration-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">06 / Demonstration</p>
+            <h2 id="demonstration-title">See the system in action</h2>
+            <p>
+              Watch a presentation of the whole cloud-based IoT monitoring and control system.
+            </p>
+          </div>
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/SU1tAFUB_34"
+              title="Cloud-based IoT monitoring and control system demonstration"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
       <section class="content-section" id="evaluation" aria-labelledby="evaluation-title">
         <div class="container">
           <div class="section-heading">
-            <p class="section-label">05 / Evaluation</p>
-            <h2 id="evaluation-title">Results and what comes next</h2>
-            <p>
-              Add evidence from your own tests here: for example, temperature
-              tracking results, response time, system reliability, or screenshots
-              from the monitoring application. Include only measurements you
-              actually collected.
-            </p>
+            <p class="section-label">07 / Summary</p>
+            <h2 id="evaluation-title">Summary</h2>
           </div>
-          <div class="card-grid">
-            <article class="info-card">
-              <h3>What worked well</h3>
-              <p>Summarize the outcomes you observed during testing and demonstration.</p>
-            </article>
-            <article class="info-card">
-              <h3>Limitations</h3>
-              <p>Describe known constraints or issues in the current hardware, control, or cloud setup.</p>
-            </article>
-            <article class="info-card">
-              <h3>Future improvements</h3>
-              <p>List realistic next steps, such as stronger observability, additional testing, or an improved dashboard.</p>
-            </article>
+          <p>
+            The Raspberry Pi performed well as the edge device, providing the
+            processing resources needed for local control and cloud communication
+            compared with a simpler embedded controller. Open-loop step-response
+            and frequency analysis using the Ziegler–Nichols method produced PI
+            settings of P = 2.15 and I = 9.50; the response was generally good,
+            although some undershoot and slow settling remain due to the long
+            time constant. MQTT mutual TLS (mTLS) secures device-to-cloud
+            communication through authentication and encryption. Future work
+            will refine the PI settings to reduce undershoot and settling time,
+            then validate performance under additional operating conditions.
+          </p>
+        </div>
+      </section>
+      <section class="content-section" id="ai-declaration" aria-labelledby="ai-declaration-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="section-label">08 / AI Declaration</p>
+            <h2 id="ai-declaration-title">AI use declaration</h2>
+            <p>
+              Generative AI tools like Github Copilot assisted with organizing and styling this
+              website and refining some of its wording. The Author is responsible for
+              verifying the accuracy of the information presented.
+            </p>
           </div>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>Cloud-based IoT monitoring and control system</p>
         <p>Project documentation · Hosted with GitHub Pages</p>
       </div>
     </footer>
+      </div>
+    </div>
   </body>
 </html>
